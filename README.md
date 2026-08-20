@@ -30,5 +30,4 @@ npm run build
 npm start
 ```
 
-Set `GROQ_API_KEY`, `GROQ_MODEL`, and `PORT` in the hosting provider. Never expose `GROQ_API_KEY` through a `VITE_` variable.
-
+Set `GROQ_API_KEY`, `GROQ_MODEL`, `PORT`, and a long random `DOWNLOAD_COOKIE_SECRET` in the hosting provider. Never expose secrets through `VITE_` variables.
