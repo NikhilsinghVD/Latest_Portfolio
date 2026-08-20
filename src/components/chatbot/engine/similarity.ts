@@ -1,0 +1,3 @@
+export function levenshtein(a:string,b:string){const row=Array.from({length:b.length+1},(_,index)=>index);for(let i=1;i<=a.length;i++){let previous=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const saved=row[j];row[j]=a[i-1]===b[j-1]?previous:Math.min(previous+1,row[j]+1,row[j-1]+1);previous=saved}}return row[b.length]}
+export function fuzzySimilarity(a:string,b:string){if(!a||!b)return 0;return 1-levenshtein(a,b)/Math.max(a.length,b.length)}
+export function tokenOverlap(query:Set<string>,document:Set<string>){if(!query.size)return 0;let matches=0;for(const token of query)if(document.has(token))matches++;return matches/query.size}

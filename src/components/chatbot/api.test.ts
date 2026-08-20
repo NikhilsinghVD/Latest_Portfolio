@@ -1,0 +1,3 @@
+import {afterEach,describe,expect,it,vi} from 'vitest'
+import {askPortfolioAgent} from './api'
+describe('askPortfolioAgent',()=>{afterEach(()=>vi.unstubAllGlobals());it('posts question and recent history',async()=>{const fetchMock=vi.fn().mockResolvedValue({ok:true,json:async()=>({answer:'Verified',evidence:['skills']})});vi.stubGlobal('fetch',fetchMock);await expect(askPortfolioAgent('Skills?',[])).resolves.toEqual({answer:'Verified',evidence:['skills']});expect(fetchMock).toHaveBeenCalledWith('/api/chat',expect.objectContaining({method:'POST'}))});it('throws API errors',async()=>{vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:false,json:async()=>({error:'Unavailable'})}));await expect(askPortfolioAgent('Skills?',[])).rejects.toThrow('Unavailable')})})
