@@ -47,7 +47,7 @@ export default function App(){
       {orderedSections.map((section,index)=>{const sourceIndex=sections.findIndex(item=>item.id===section.id);return <OptionCard key={`${section.id}-${index}`} section={section} index={index} canDrag={canDrag} displayTitle={t.cards[sourceIndex]} displayTeaser={details.teasers[sourceIndex]}/>}) }
       <motion.article className="hero-card" style={{x:'-50%',y:'-50%'}} initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} transition={{delay:.2}}>
         <div className="mini-nav"><Code2/><span>{t.portfolio}</span><span className="available"><i/>{t.available}</span></div>
-        <div className="hero-content"><p className="eyebrow">{t.hello}</p><h1>Nikhilsingh<br/><span>Dhandoriya</span></h1><h2>{t.role}</h2><p>{t.intro}</p><div className="hero-actions"><button className="primary-button" onClick={()=>dispatch(openSection('projects'))}>{t.explore}</button></div></div>
+        <div className="hero-content"><p className="eyebrow">{t.hello}</p><h1>Nikhilsingh<br/><span>Dhandoriya</span></h1><h2>{t.role}</h2><p>{t.intro}</p><div className="hero-actions"><button className="primary-button" onClick={()=>dispatch(openSection('experience'))}>{t.explore}</button></div></div>
         <div className="avatar"><img src="/api/profile-image" alt="Temporary profile portrait" draggable={false} onContextMenu={event=>event.preventDefault()}/></div>
         <div className="hero-tech"><span>React</span><span>TS</span><span>Next.js</span><span>Redux</span></div>
       </motion.article>

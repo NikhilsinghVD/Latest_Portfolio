@@ -29,6 +29,8 @@ const apiLimiter=rateLimit({windowMs:60_000,limit:30,standardHeaders:'draft-8',l
 const chatLimiter=rateLimit({windowMs:60_000,limit:10,standardHeaders:'draft-8',legacyHeaders:false,message:{error:'Too many chatbot requests. Please wait a minute.'}})
 app.use('/api',apiLimiter)
 
+app.get('/api/health', (_request, response) => response.json({ status: 'ok' }))
+
 app.get('/api/profile-image',(request,response)=>{
   const fetchSite=request.get('sec-fetch-site')
   if(fetchSite&&fetchSite!=='same-origin'&&fetchSite!=='same-site')return response.sendStatus(403)
